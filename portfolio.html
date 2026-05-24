@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>artur hudenko</title>
+  <style>
+    @font-face {
+      font-family: 'MagdaCleanMono';
+      src: url('fonts/MagdaCleanMono-Regular.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --font: 'MagdaCleanMono', 'Courier New', monospace;
+      --size: 14px;
+      --lh: 1.4;
+      --black: #000000;
+      --white: #ffffff;
+      --gray: #888888;
+      --rule: #e8e8e8;
+      --max: 1400px;
+      --pad: 40px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      font-size: var(--size);
+      line-height: var(--lh);
+      color: var(--black);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px var(--pad);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img { height: 120px; width: auto; display: block; }
+
+    nav { display: flex; gap: 36px; }
+    nav a { color: var(--gray); font-size: var(--size); letter-spacing: 0.03em; }
+    nav a:hover { color: var(--black); }
+
+    /* ── SECTIONS ── */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+    section { padding: 28px 0 60px; border-bottom: 1px solid var(--rule); }
+    .label { color: var(--gray); margin-bottom: 18px; font-size: var(--size); letter-spacing: 0.03em; }
+
+    /* ── GRID ITEMS ── */
+    .photo-item, .art-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: #e0e0e0;
+    }
+
+    .photo-item img, .art-item img,
+    .photo-item video, .art-item video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* full-outfit garment shots */
+    .photo-item.garment, .art-item.garment { background: #f2f2f2; }
+    .photo-item.garment img, .art-item.garment img { object-fit: contain; }
+
+    /* ── OVERLAY ── */
+    .overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 7px 10px;
+      background: rgba(255,255,255,0.88);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .photo-item:hover .overlay, .photo-item.active .overlay,
+    .art-item:hover .overlay,   .art-item.active .overlay { opacity: 1; }
+
+    /* ── PHOTOGRAPHY GRID — 4 columns ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 50px;
+      gap: 2px;
+      grid-auto-flow: dense;
+    }
+
+    /* nike × isamaya */
+    .photo-item:nth-child(1)  { grid-column: span 1; grid-row: span 9; }
+    .photo-item:nth-child(2)  { grid-column: span 1; grid-row: span 9; }
+    .photo-item:nth-child(3)  { grid-column: span 2; grid-row: span 6; }
+    .photo-item:nth-child(4)  { grid-column: span 2; grid-row: span 5; }
+    .photo-item:nth-child(5)  { grid-column: span 2; grid-row: span 5; }
+    .photo-item:nth-child(6)  { grid-column: span 2; grid-row: span 5; }
+    /* no fear sport */
+    .photo-item:nth-child(7)  { grid-column: span 2; grid-row: span 5; }
+    .photo-item:nth-child(8)  { grid-column: span 1; grid-row: span 9; }
+    .photo-item:nth-child(9)  { grid-column: span 1; grid-row: span 9; }
+    .photo-item:nth-child(10) { grid-column: span 1; grid-row: span 7; }
+    /* personal / street */
+    .photo-item:nth-child(11) { grid-column: span 1; grid-row: span 9; }
+    .photo-item:nth-child(12) { grid-column: span 1; grid-row: span 4; }
+    .photo-item:nth-child(13) { grid-column: span 1; grid-row: span 8; }
+    .photo-item:nth-child(14) { grid-column: span 2; grid-row: span 4; }
+    .photo-item:nth-child(15) { grid-column: span 2; grid-row: span 4; }
+    .photo-item:nth-child(16) { grid-column: span 1; grid-row: span 5; }
+    .photo-item:nth-child(17) { grid-column: span 1; grid-row: span 8; }
+    .photo-item:nth-child(18) { grid-column: span 1; grid-row: span 7; }
+    .photo-item:nth-child(19) { grid-column: span 1; grid-row: span 5; }
+    .photo-item:nth-child(20) { grid-column: span 2; grid-row: span 8; }
+    .photo-item:nth-child(21) { grid-column: span 1; grid-row: span 6; }
+    /* fake mink mv */
+    .photo-item:nth-child(22) { grid-column: span 2; grid-row: span 7; }
+    .photo-item:nth-child(23) { grid-column: span 2; grid-row: span 7; }
+    .photo-item:nth-child(24) { grid-column: span 1; grid-row: span 8; }
+    .photo-item:nth-child(25) { grid-column: span 1; grid-row: span 8; }
+    .photo-item:nth-child(26) { grid-column: span 2; grid-row: span 6; }
+
+    /* ── ART DIRECTION GRID — 3 columns ── */
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 50px;
+      gap: 2px;
+      grid-auto-flow: dense;
+    }
+
+    /* garments */
+    .art-item:nth-child(1)  { grid-column: span 1; grid-row: span 11; }
+    .art-item:nth-child(2)  { grid-column: span 2; grid-row: span 7; }
+    .art-item:nth-child(3)  { grid-column: span 1; grid-row: span 10; }
+    .art-item:nth-child(4)  { grid-column: span 1; grid-row: span 9; }
+    .art-item:nth-child(5)  { grid-column: span 1; grid-row: span 8; }
+    .art-item:nth-child(6)  { grid-column: span 1; grid-row: span 7; }
+    /* production */
+    .art-item:nth-child(7)  { grid-column: span 2; grid-row: span 5; }
+    .art-item:nth-child(8)  { grid-column: span 1; grid-row: span 4; }
+    .art-item:nth-child(9)  { grid-column: span 2; grid-row: span 4; }
+    /* brand / social — varied rhythm */
+    .art-item:nth-child(10) { grid-column: span 1; grid-row: span 9; }
+    .art-item:nth-child(11) { grid-column: span 2; grid-row: span 6; }
+    .art-item:nth-child(12) { grid-column: span 1; grid-row: span 7; }
+    .art-item:nth-child(13) { grid-column: span 1; grid-row: span 6; }
+    .art-item:nth-child(14) { grid-column: span 2; grid-row: span 5; }
+    .art-item:nth-child(15) { grid-column: span 1; grid-row: span 7; }
+    .art-item:nth-child(16) { grid-column: span 1; grid-row: span 5; }
+    .art-item:nth-child(17) { grid-column: span 2; grid-row: span 6; }
+    .art-item:nth-child(18) { grid-column: span 1; grid-row: span 6; }
+    .art-item:nth-child(19) { grid-column: span 1; grid-row: span 7; }
+    .art-item:nth-child(20) { grid-column: span 2; grid-row: span 5; }
+    .art-item:nth-child(21) { grid-column: span 1; grid-row: span 6; }
+    .art-item:nth-child(22) { grid-column: span 1; grid-row: span 5; }
+    .art-item:nth-child(23) { grid-column: span 2; grid-row: span 6; }
+    /* virus event */
+    .art-item:nth-child(24) { grid-column: span 1; grid-row: span 9; }
+    .art-item:nth-child(25) { grid-column: span 1; grid-row: span 9; }
+    .art-item:nth-child(26) { grid-column: span 1; grid-row: span 9; }
+
+    /* ── BIO ── */
+    .bio-body a { color: var(--gray); font-size: var(--size); }
+    .bio-body a:hover { color: var(--black); }
+
+    /* ── FOOTER ── */
+    footer {
+      max-width: var(--max); margin: 0 auto;
+      padding: 20px var(--pad);
+      display: flex; justify-content: space-between;
+      color: var(--gray); font-size: var(--size);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .photo-grid { grid-template-columns: repeat(3, 1fr); }
+      .art-grid   { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      :root { --pad: 20px; }
+      nav { gap: 20px; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .art-grid   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo"><img src="AH_LOGO.png" alt="artur hudenko"></a>
+      <nav>
+        <a href="#art-direction">art direction</a>
+        <a href="#bio">bio</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="photography">
+    <div class="wrap">
+      <p class="label">photography</p>
+      <div class="photo-grid">
+
+        <!-- nike × isamaya -->
+        <div class="photo-item">
+          <img src="portfolio_Photos/Pro-Capture One 0143.jpg" alt="" style="object-position:top">
+          <div class="overlay">nike × isamaya</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/Pro-Capture One 0145.jpg" alt="" style="object-position:top">
+          <div class="overlay">nike × isamaya</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/Pro-Capture One 0192 5.jpg" alt="">
+          <div class="overlay">nike × isamaya</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/Pro-Capture One 0192 6.jpg" alt="">
+          <div class="overlay">nike × isamaya</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_0625 2.PNG" alt="">
+          <div class="overlay">nike × isamaya</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_0649.PNG" alt="">
+          <div class="overlay">nike × isamaya</div>
+        </div>
+
+        <!-- no fear sport -->
+        <div class="photo-item">
+          <img src="portfolio_Photos/D3.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/D1Colour.JPG" alt="" style="object-position:top">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/NFS2.PNG" alt="" style="object-position:top">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/Tez2.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+
+        <!-- personal / street -->
+        <div class="photo-item">
+          <img src="portfolio_Photos/4.png" alt="">
+          <div class="overlay">untitled</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_8232.jpg" alt="">
+          <div class="overlay">untitled</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_8475.PNG" alt="">
+          <div class="overlay">untitled</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/52b6f757-04d3-4b90-b887-dccd2f469118.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_5082.jpg" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_2730.jpg" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_8088.jpg" alt="" style="object-position:top">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/IMG_6670.PNG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/2.JPG" alt="">
+          <div class="overlay">untitled</div>
+        </div>
+        <div class="photo-item">
+          <video src="portfolio_Photos/FInal_Colored_Charlie_Osborn_web.mp4" autoplay muted loop playsinline></video>
+          <div class="overlay">marina abramović virus event</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/6837cbfe-a4d8-4ae9-bdb3-8c6376fe2f2c.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+
+        <!-- fake mink mv -->
+        <div class="photo-item">
+          <img src="portfolio_Photos/9.png" alt="">
+          <div class="overlay">fake mink mv</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/10.png" alt="">
+          <div class="overlay">fake mink mv</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/11.png" alt="">
+          <div class="overlay">fake mink mv</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/12.png" alt="">
+          <div class="overlay">fake mink mv</div>
+        </div>
+        <div class="photo-item">
+          <img src="portfolio_Photos/13.png" alt="">
+          <div class="overlay">fake mink mv</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="art-direction">
+    <div class="wrap">
+      <p class="label">art direction</p>
+      <div class="art-grid">
+
+        <!-- garments -->
+        <div class="art-item garment">
+          <img src="portfolio_Photos/eeeccf38-3997-4013-8f45-3cfedd7e1583.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item garment">
+          <img src="portfolio_Photos/IMG_4990.jpg" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item garment">
+          <img src="portfolio_Photos/IMG_5022.jpg" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item garment">
+          <img src="portfolio_Photos/3.jpg" alt="" style="object-position:top">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item garment">
+          <img src="portfolio_Photos/5.png" alt="">
+          <div class="overlay">no fear × arc'teryx</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/9e545aca-2dd9-4551-8485-f89bb9026cc0.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+
+        <!-- production -->
+        <div class="art-item">
+          <img src="portfolio_Photos/IMG_1935.jpg" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/8e66adb1-0605-49a4-8684-7c74e5d49b03.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/IMG_0071.jpg" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+
+        <!-- brand / social -->
+        <div class="art-item">
+          <img src="portfolio_Photos/1.JPG" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.25.37.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.25.45.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.26.36.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.26.49.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.27.04.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.27.58.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.28.57.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.29.10.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.29.25.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.29.30.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-23 at 23.29.36.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-24 at 00.05.07.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/Screenshot 2026-05-24 at 00.05.13.png" alt="">
+          <div class="overlay">no fear</div>
+        </div>
+
+        <!-- virus event -->
+        <div class="art-item">
+          <img src="portfolio_Photos/6.png" alt="">
+          <div class="overlay">virus event</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/7.png" alt="">
+          <div class="overlay">virus event</div>
+        </div>
+        <div class="art-item">
+          <img src="portfolio_Photos/8.png" alt="">
+          <div class="overlay">virus event</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="bio">
+    <div class="wrap">
+      <p class="label">bio</p>
+      <div class="bio-body">
+        <a href="mailto:ahudenkow@gmail.com">ahudenkow@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>artur hudenko</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.photo-item, .art-item').forEach(item => {
+      item.addEventListener('click', () => item.classList.toggle('active'));
+    });
+  </script>
+
+</body>
+</html>

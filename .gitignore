@@ -1,0 +1,10 @@
+node_modules/
+.tmp/
+.env
+credentials.json
+token.json
+CLAUDE.md
+Guidance.png
+screencapture-*.png
+portfolio_Photos/FInal_Colored_Charlie_Osborn.MP4
+portfolio_Photos/*.HEIC
