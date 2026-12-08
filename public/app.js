@@ -57,11 +57,22 @@ async function setupVerification() {
     'error-callback'() { token=''; ready=false; submit.disabled=false; }
   });
 }
-openButton.addEventListener('click', () => {
+function openForm() {
+  if (!form.hidden) return;
   openButton.setAttribute('aria-expanded','true'); openButton.hidden=true; form.hidden=false;
-  document.querySelector('#form-details').hidden=false; email.focus();
+  document.querySelector('#form-details').hidden=false; email.focus({preventScroll:true});
   setupPromise = setupVerification().catch(() => { ready=false; submit.disabled=false; });
-});
+}
+openButton.addEventListener('click', openForm);
+// Desktop visitors can type into the blinking caret immediately.
+// Touch devices retain the deliberate tap, without opening their keyboard on arrival.
+if (window.matchMedia('(min-width: 601px) and (hover: hover) and (pointer: fine)').matches) {
+  email.placeholder='';
+  const updateArrow = () => { submit.hidden=!email.value; };
+  email.addEventListener('input', updateArrow);
+  updateArrow();
+  openForm();
+}
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (busy || !form.reportValidity()) return;
