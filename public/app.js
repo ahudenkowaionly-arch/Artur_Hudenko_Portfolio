@@ -52,7 +52,7 @@ async function setupVerification() {
   }
   widget = window.turnstile.render('#verification', {
     sitekey:config.siteKey, action:'invitation', theme:'light', appearance:'interaction-only',
-    callback(value) { token=value; ready=true; submit.disabled=busy; message(''); },
+    callback(value) { token=value; ready=true; submit.disabled=busy; },
     'expired-callback'() { token=''; ready=false; submit.disabled=true; window.turnstile.reset(widget); },
     'error-callback'() { token=''; ready=false; submit.disabled=false; }
   });
