@@ -94,7 +94,8 @@ form.addEventListener('submit', async event => {
     }
     if (response.status===429) message('Too many requests. Please try again later.');
     else if (response.status===400) message('Please check your email address and try again.');
-    else if (response.status===422) message('Please check the email domain after @ and try again.');
+    else if (response.status===422) message('Please enter a valid email address.');
+    else if (response.status===409) message('We could not verify this address. Please retry or use another email.');
     else if (response.status===403) message('Verification expired. Please try again.');
     else message('Your request could not be sent. Please try again later.');
   } catch { message('Could not connect. Please check your connection and try again.'); }
