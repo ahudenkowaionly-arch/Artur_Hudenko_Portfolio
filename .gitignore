@@ -8,3 +8,7 @@ Guidance.png
 screencapture-*.png
 portfolio_Photos/FInal_Colored_Charlie_Osborn.MP4
 portfolio_Photos/*.HEIC
+.env.*
+!.env.example
+.vercel/
+public/index.html
