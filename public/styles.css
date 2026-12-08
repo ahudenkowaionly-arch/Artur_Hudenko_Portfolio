@@ -1,0 +1,51 @@
+:root{color-scheme:only light;--paper:#fff;--ink:#000;--muted:#626262;--right-edge:28px;--small-type:10px}
+*{box-sizing:border-box}html,body{margin:0;min-width:280px;min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Times New Roman",Times,serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+main{min-height:100svh}
+.invitation{position:relative;width:100%;min-height:520px;height:100svh;text-align:center}
+.identity{position:absolute;top:40px;left:var(--right-edge);right:var(--right-edge);display:flex;align-items:baseline;justify-content:space-between;gap:24px;text-align:left}
+h1{margin:0;font-size:16px;line-height:1.2;font-weight:700;letter-spacing:0;white-space:nowrap}
+.book-title{margin:0;font-size:var(--small-type);line-height:1.4;font-weight:400;letter-spacing:0;text-align:right;white-space:nowrap}
+.signup{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(calc(100% - 40px),320px)}
+.open-form{display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0 auto;border:0;background:none;cursor:text}
+.cursor{display:block;width:1px;height:13px;background:var(--ink);animation:cursor-blink 1.2s step-end infinite}
+@keyframes cursor-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.signup-label{margin:0;font-size:12px;line-height:1.4;font-weight:400;letter-spacing:0}
+#invitation-form{width:240px;max-width:100%;margin:auto}
+.email-row{height:44px;display:flex;align-items:center;position:relative}
+input[type=email]{width:100%;min-width:0;border:0;outline:none;background:transparent;padding:10px 36px;font-size:10px;text-align:center;caret-color:var(--ink)}
+input::placeholder{color:var(--muted);font-size:inherit}
+#submit{position:absolute;right:-8px;width:44px;height:44px;background:none;border:0;display:grid;place-items:center}
+#submit svg{fill:none;stroke:currentColor;stroke-width:.8}#submit:disabled{opacity:.4;cursor:wait}
+button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.form-details{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 40px));padding-top:8px}
+#verification{display:flex;justify-content:center}#verification:empty{display:none}
+.form-note{margin:0;color:var(--muted);font-size:7px;line-height:1.5;font-weight:400;text-wrap:pretty}
+#form-status:empty{display:none}
+.privacy{color:var(--muted);font-size:7px;line-height:1.5;margin:0}
+.clock{position:fixed;top:24px;right:var(--right-edge);z-index:1;color:#0000ee;font-size:var(--small-type);line-height:1.4;font-weight:400;white-space:nowrap}
+.clock span{margin-right:7px}.clock time{font-variant-numeric:tabular-nums;display:inline-block;min-width:46px;text-align:right}
+.sr-only,.trap{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Phone layout: shared safe-area gutters, unobtrusive type and generous touch targets. */
+@media(max-width:600px),(max-height:500px) and (pointer:coarse){
+  :root{--right-edge:max(18px,calc(env(safe-area-inset-left) + 12px),calc(env(safe-area-inset-right) + 12px));--small-type:9px;--phone-top:calc(env(safe-area-inset-top) + 18px)}
+  main{min-height:0}
+  .invitation{height:var(--phone-height,100svh);min-height:280px}
+  .clock{position:absolute;top:var(--phone-top)}
+  .identity{top:calc(var(--phone-top) + 14px);gap:12px}
+  h1{font-size:14px}
+  .signup{width:calc(100% - 2 * var(--right-edge));max-width:320px}
+  .signup-label{font-size:9px;line-height:1.5}
+  .open-form{width:64px;height:48px;touch-action:manipulation}
+  .cursor{height:12px}
+  #invitation-form{width:224px;max-width:100%}
+  .email-row{height:48px}
+  /* A 16px native field avoids iOS focus zoom; its rendered size is 8px.
+     Scaling the 96px field preserves a full 48px-high touch area. */
+  input[type=email]{position:absolute;width:200%;left:-50%;height:96px;padding:0 88px;font-size:16px;transform:scale(.5);border-radius:0;-webkit-appearance:none;appearance:none}
+  #submit{right:-4px;width:44px;height:48px;touch-action:manipulation}
+  .form-details{max-width:calc(100vw - 2 * var(--right-edge));padding-top:6px}
+}
+@media(max-width:340px){.identity{gap:10px}h1{font-size:12px}.signup-label{font-size:8px}#invitation-form{width:208px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.cursor{animation:none}}

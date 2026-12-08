@@ -1,38 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>artur hudenko</title>
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-    }
-
-    body {
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    a {
-      display: block;
-    }
-
-    img {
-      height: 120px;
-      width: auto;
-      display: block;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="For Those Who Been Here. A photo book by Artur Hudenko. Sign up for an early invitation.">
+<title>Artur Hudenko — For Those Who Been Here</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css?v=20261208-laptop-type">
+<script src="/app.js?v=20261208-phone" defer></script>
 </head>
 <body>
-  <a href="portfolio.html">
-    <img src="AH_LOGO.png" alt="artur hudenko">
-  </a>
+<aside class="clock" aria-label="Current time in London"><span>London</span> <time id="london-time">—</time></aside>
+<main>
+<section class="invitation" aria-labelledby="artist">
+<header class="identity"><h1 id="artist">Artur Hudenko</h1><p class="book-title">FOR THOSE WHO BEEN HERE</p></header>
+<div class="signup">
+<button type="button" class="open-form" id="open-form" aria-label="Enter your email for an invitation" aria-expanded="false" aria-controls="invitation-form"><span class="cursor" aria-hidden="true"></span></button>
+<form id="invitation-form" hidden>
+<div class="email-row">
+<label class="sr-only" for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" maxlength="254" spellcheck="false" autocapitalize="none" required aria-describedby="signup-label form-status">
+<button type="submit" id="submit" aria-label="Request an invitation"><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6h11M8 1l5 5-5 5"/></svg></button>
+</div>
+<div class="trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+</form>
+<p class="signup-label" id="signup-label">Sign Up With Your Email For Invitation</p>
+<div class="form-details" id="form-details" hidden>
+<div id="verification"></div>
+<p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+</div>
+<noscript><p class="privacy">Please enable JavaScript to request an invitation.</p></noscript>
+</div>
+</section>
+</main>
 </body>
 </html>
