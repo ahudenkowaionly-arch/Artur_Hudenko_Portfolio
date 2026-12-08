@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createSignup, canonicalEmail, emailAddress, services, RECIPIENT, configured } from '../lib/security.js';
+import { createSignup, canonicalEmail, emailAddress, hasMailDomain, services, RECIPIENT, configured } from '../lib/security.js';
 const env={VERCEL:'1',TURNSTILE_SITE_KEY:'real-public-site-key',TURNSTILE_SECRET_KEY:'test-secret',RESEND_API_KEY:'test-resend',EMAIL_FROM:'Invitations <invites@example.com>',UPSTASH_REDIS_REST_URL:'https://test.upstash.io',UPSTASH_REDIS_REST_TOKEN:'test-redis',SIGNUP_HASH_SECRET:'test-only-secret-at-least-32-characters-long',ALLOWED_ORIGINS:'https://arthurhudenko.com'};
 function fixture(overrides={}) {
   let deliveries=0, verifications=0;const counts=new Map(), records=new Map(), locks=new Set();
   const deps={
+    async hasMailDomain(){return true;},
     async limit(key,max){const n=(counts.get(key)||0)+1;counts.set(key,n);return n<=max;},
     async verify(){verifications++;return true;},
     async claim(key){if(records.get(key)==='sent')return {state:'sent'};if(locks.has(key))return {state:'busy'};locks.add(key);return {state:'send',requestId:key,lock:'test'};},
@@ -65,3 +66,23 @@ test('Vercel integration credentials activate the Redis adapter without copying 
   } finally {globalThis.fetch=original;}
 });
 test('London clock observes winter GMT and summer BST',()=>{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});assert.equal(f.format(new Date('2026-12-08T12:00:00Z')),'12:00');assert.equal(f.format(new Date('2026-07-08T12:00:00Z')),'13:00');});
+function dnsFailure(code){return async()=>{throw Object.assign(new Error('DNS lookup failed'),{code});};}
+function dnsFixture(overrides={}){return {resolveMx:async()=>[{priority:10,exchange:'mail.example.com'}],resolve4:dnsFailure('ENODATA'),resolve6:dnsFailure('ENODATA'),cancel(){},...overrides};}
+test('mail domain accepts MX records and queries only the domain',async()=>{
+  let queried;const resolver=dnsFixture({resolveMx:async domain=>{queried=domain;return [{priority:10,exchange:'mail.example.com'}];}});
+  assert.equal(await hasMailDomain('private+name@example.com',{resolver}),true);assert.equal(queried,'example.com');
+});
+for(const exchange of ['','.'])test(`null MX rejects mail even with an address record (${JSON.stringify(exchange)})`,async()=>{
+  const resolver=dnsFixture({resolveMx:async()=>[{priority:0,exchange}],resolve4:async()=>['192.0.2.1']});assert.equal(await hasMailDomain('a@example.com',{resolver}),false);
+});
+test('nonexistent mail domain is rejected',async()=>{assert.equal(await hasMailDomain('a@missing.invalid',{resolver:dnsFixture({resolveMx:dnsFailure('ENOTFOUND')})}),false);});
+for(const type of ['resolve4','resolve6'])test(`implicit MX supports ${type} fallback`,async()=>{
+  assert.equal(await hasMailDomain('a@example.com',{resolver:dnsFixture({resolveMx:dnsFailure('ENODATA'),[type]:async()=>[type==='resolve4'?'192.0.2.1':'2001:db8::1']})}),true);
+});
+test('domain without MX or address records is rejected',async()=>{assert.equal(await hasMailDomain('a@example.com',{resolver:dnsFixture({resolveMx:async()=>[]})}),false);});
+for(const code of ['ETIMEOUT','ESERVFAIL','ECANCELLED'])test(`temporary MX failure is retriable (${code})`,async()=>{await assert.rejects(hasMailDomain('a@example.com',{resolver:dnsFixture({resolveMx:dnsFailure(code)})}),{code});});
+test('temporary address lookup failure is not mistaken for an invalid domain',async()=>{await assert.rejects(hasMailDomain('a@example.com',{resolver:dnsFixture({resolveMx:dnsFailure('ENODATA'),resolve4:dnsFailure('ETIMEOUT')})}),{code:'ETIMEOUT'});});
+test('an available IPv6 route is accepted when IPv4 lookup fails',async()=>{assert.equal(await hasMailDomain('a@example.com',{resolver:dnsFixture({resolveMx:dnsFailure('ENODATA'),resolve4:dnsFailure('ETIMEOUT'),resolve6:async()=>['2001:db8::1']})}),true);});
+test('invalid mail domain cannot reserve an address or send a notification',async()=>{const f=fixture({hasMailDomain:async()=>false,claim:async()=>{assert.fail('Must not claim invalid addresses');}});assert.equal((await f.request()).statusCode,422);assert.equal(f.deliveries,0);});
+test('DNS outage fails closed without claiming the email',async()=>{const f=fixture({hasMailDomain:dnsFailure('ETIMEOUT'),claim:async()=>{assert.fail('Must not claim on DNS failure');}});assert.equal((await f.request()).statusCode,503);assert.equal(f.deliveries,0);});
+test('mail domain lookup only runs after bot verification',async()=>{const f=fixture({verify:async()=>false,hasMailDomain:async()=>{assert.fail('Must verify first');}});assert.equal((await f.request()).statusCode,403);});
